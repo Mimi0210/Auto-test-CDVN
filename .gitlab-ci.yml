@@ -1,0 +1,35 @@
+# Include GitLab security scanners (kept from the project's default CI file)
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+
+stages:
+  - test
+  - secret-detection
+
+# Healthcheck: chạy khi có Pipeline Schedule (định kỳ) hoặc chạy tay (Run pipeline)
+healthcheck:
+  stage: test
+  image:
+    name: cypress/included:13.13.1
+    entrypoint: [""]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+  variables:
+    # Telegram token đặt ở Settings > CI/CD > Variables (masked): TELEGRAM_BOT_TOKEN
+    # TELEGRAM_CHAT_ID / TELEGRAM_THREAD_ID có thể đặt tại đó, mặc định là nhóm CDVN-oceanpark
+    TELEGRAM_CHAT_ID: "-1002332982196"
+    TELEGRAM_THREAD_ID: ""
+  script:
+    - npm install
+    - npm run cy:run-check-live
+  artifacts:
+    when: on_failure
+    expire_in: 3 days
+    paths:
+      - cypress/screenshots
+      - cypress/videos
+
+secret_detection:
+  stage: secret-detection
