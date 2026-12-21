@@ -50,38 +50,11 @@ function summarizeErrorForTelegram(raw) {
 let telegramSent = false;
 
 function postTelegram(text) {
-  const token = Cypress.env('TELEGRAM_BOT_TOKEN');
-  const chatId = Cypress.env('TELEGRAM_CHAT_ID') || '-1002332982196';
-  const threadId = Cypress.env('TELEGRAM_THREAD_ID');
-
-  if (!token) {
-    cy.log('⚠️ TELEGRAM_BOT_TOKEN is not set — skipping Telegram notification');
-    return;
-  }
-
-  const body = {
-    chat_id: chatId,
-    text,
-  };
-
-  // Topic General (id = 1) không cần truyền message_thread_id trong Telegram Bot API
-  if (threadId && String(threadId).trim() !== '' && String(threadId).trim() !== '1') {
-    body.message_thread_id = Number(threadId);
-  }
-
-  return cy
-    .request({
-      method: 'POST',
-      url: `https://api.telegram.org/bot${token}/sendMessage`,
-      body,
-      failOnStatusCode: false,
-    })
-    .then((res) => {
-      const ok = res.status >= 200 && res.status < 300;
-      telegramSent = ok;
-      const preview = typeof res.body === 'string' ? res.body : JSON.stringify(res.body ?? '');
-      cy.log(`${ok ? '📩 Telegram sent' : '❌ Telegram failed'} (${res.status}): ${String(preview).slice(0, 160)}`);
-    });
+  return cy.task('sendTelegram', text, { log: false }).then((res) => {
+    const ok = Boolean(res?.ok);
+    telegramSent = ok;
+    cy.log(ok ? `📩 Telegram sent (${res.status})` : `❌ Telegram failed: ${res?.reason || res?.status || res?.error || 'unknown'}`);
+  });
 }
 
 Cypress.Commands.add('pushTelegramError', (message) => {
