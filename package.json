@@ -1,0 +1,21 @@
+{
+  "name": "auto-test-personal",
+  "version": "1.0.0",
+  "description": "Personal Cypress healthcheck & auto-test repo with Telegram alerts (CDVN-oceanpark)",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "cypress open",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:install": "cypress install",
+    "cy:run-check-live": "cypress run --spec \"cypress/e2e/001-check-server-is-live/*.cy.js\""
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^13.13.1",
+    "dotenv": "^16.4.5"
+  }
+}
