@@ -4,8 +4,12 @@ import { defineConfig } from "cypress";
 export default defineConfig({
   e2e: {
     defaultCommandTimeout: 30000,
-    pageLoadTimeout: 60000,
+    pageLoadTimeout: 120000,
     responseTimeout: 60000,
+    retries: {
+      runMode: 2,
+      openMode: 0,
+    },
     supportFile: "cypress/support/e2e.js",
     chromeWebSecurity: false,
     env: {

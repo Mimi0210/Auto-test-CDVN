@@ -69,6 +69,12 @@ beforeEach(() => {
 
 afterEach(function () {
   if (this.currentTest.state === 'failed') {
+    const currentRetry = this.currentTest.currentRetry?.() ?? 0;
+    const maxRetries = this.currentTest.retries?.() ?? 0;
+    if (currentRetry < maxRetries) {
+      return;
+    }
+
     const errorMessage = this.currentTest.err?.message || '';
 
     const isReactError =
