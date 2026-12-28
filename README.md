@@ -14,17 +14,17 @@ Repo Cypress kiểm tra tự động tình trạng hoạt động (healthcheck) 
 
 ## Cấu hình Telegram (CDVN-oceanpark - Topic General)
 
-- `TELEGRAM_CHAT_ID`: `-1002332982196` (mặc định đã cấu hình sẵn trong `.gitlab-ci.yml`)
+- `TELEGRAM_CHAT_ID`: `-1002332982196` (mặc định đã cấu hình sẵn trong `.github/workflows/healthcheck.yml`)
 - `TELEGRAM_THREAD_ID`: để trống cho topic General
 
-### 1. Thiết lập trên GitLab CI/CD
-1. Vào **Settings → CI/CD → Variables → Add variable**
-2. Thêm biến:
-   - Key: `TELEGRAM_BOT_TOKEN`
-   - Value: token bot từ `@BotFather` (bot phải đã được thêm vào nhóm **CDVN-oceanpark**)
-   - Bật **Mask variable** (và **Protect** nếu muốn)
-3. Tạo lịch chạy định kỳ: **Build → Pipeline schedules → New schedule**, interval `*/30 * * * *`, target branch `main`.
-4. Chạy thử ngay: **Build → Pipelines → Run pipeline**.
+### 1. Thiết lập trên GitHub Actions
+1. Tạo repo trên GitHub (khuyến nghị để **Public** để được **miễn phí không giới hạn phút chạy**; repo Private có giới hạn 2.000 phút/tháng).
+2. Vào **Settings → Secrets and variables → Actions → Repository secrets → New repository secret**:
+   - Name: `TELEGRAM_BOT_TOKEN`
+   - Secret: token bot từ `@BotFather` (bot phải đã được thêm vào nhóm **CDVN-oceanpark**)
+3. *(Tùy chọn)* Nếu muốn đổi nhóm/topic Telegram, vào tab **Variables** thêm `TELEGRAM_CHAT_ID` và `TELEGRAM_THREAD_ID`.
+4. Lịch chạy định kỳ đã cấu hình sẵn trong `.github/workflows/healthcheck.yml` (`*/30 * * * *` — mỗi 30 phút).
+5. Chạy thử ngay: vào tab **Actions → Healthcheck → Run workflow**.
 
 ### 2. Chạy ở máy local
 ```bash
