@@ -2,7 +2,8 @@ name: Healthcheck
 
 on:
   schedule:
-    - cron: "0 0,3-23 * * *"
+    # Mỗi 30 phút, từ 06:00 đến 00:30 giờ VN (UTC+7) = 23:00–17:30 UTC
+    - cron: "*/30 0-17,23 * * *"
   workflow_dispatch:
 
 jobs:
